@@ -72,8 +72,8 @@ footer div{max-width:900px;margin:0 auto;padding:12px 16px;display:flex;justify-
 const report={no:"مشروع النزهة"};
 const notes=[
  {id:"doors-1",code:"ب-1",sec:"أعمال الأبواب",n:1,of:3,pr:2,title:"عدم ثبات مقبض باب دورة المياه",loc:"باب دورة المياه",text:"يلاحظ عدم ثبات مقبض باب دورة المياه، حيث يتحرك المقبض وقاعدته عند الاستخدام نتيجة ارتخاء براغي التثبيت.",video:"video1.mp4"},
- {id:"doors-2",code:"ب-2",sec:"أعمال الأبواب",n:2,of:3,pr:2,title:"عدم إحكام إغلاق باب دورة المياه",loc:"باب دورة المياه",text:"يلاحظ أن باب دورة المياه لا يُغلق بإحكام، حيث لا يستقر لسان القفل داخل صفيحة الحلق ويبقى الباب مواربًا.",video:"video2.mp4"},
- {id:"doors-3",code:"ب-3",sec:"أعمال الأبواب",n:3,of:3,pr:3,title:"حركة مقبض الباب غير سلسة",loc:"الأبواب الداخلية",text:"يلاحظ أن حركة مقبض الباب غير سلسة، حيث يحتاج المقبض إلى قوة زائدة عند التشغيل ولا يعود إلى وضعه بسهولة.",video:"video3.mp4"}
+ {id:"doors-2",code:"ب-2",sec:"أعمال الأبواب",n:2,of:3,pr:0,title:"",loc:"",text:"",video:"video2.mp4"},
+ {id:"doors-3",code:"ب-3",sec:"أعمال الأبواب",n:3,of:3,pr:0,title:"",loc:"",text:"",video:"video3.mp4"}
 ];
 const PR={1:["حرج","p1"],2:["متوسط","p2"],3:["خفيف","p3"]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -83,7 +83,7 @@ const sampleLine="";
 function list(){
   sub.textContent=report.no;
   const secs=[...new Set(notes.map(x=>x.sec))];
-  app.innerHTML=secs.map(s=>`<div class="sec"><h2>${esc(s)}</h2>${notes.filter(x=>x.sec===s).map(x=>`<details class="item" id="${esc(x.id)}"><summary class="row"><span class="code">${esc(x.code)}</span><span class="txt"><b>${esc(x.title)}</b>${badge(x.pr)}<small>ملاحظة ${x.n} من ${x.of}</small></span><span class="go"></span></summary><div class="body"><dl><dt>الموقع</dt><dd>${esc(x.loc)}</dd><dt>الملاحظة</dt><dd>${esc(x.text)}</dd></dl><video data-src="${esc(x.video)}" controls playsinline preload="metadata"></video></div></details>`).join("")}</div>`).join("");
+  app.innerHTML=secs.map(s=>`<div class="sec"><h2>${esc(s)}</h2>${notes.filter(x=>x.sec===s).map(x=>`<details class="item" id="${esc(x.id)}"><summary class="row"><span class="code">${esc(x.code)}</span><span class="txt"><b>${esc(x.title||"فيديو الملاحظة")}</b>${badge(x.pr)}<small>ملاحظة ${x.n} من ${x.of}</small></span><span class="go"></span></summary><div class="body">${x.text?`<dl><dt>الموقع</dt><dd>${esc(x.loc)}</dd><dt>الملاحظة</dt><dd>${esc(x.text)}</dd></dl>`:""}<video data-src="${esc(x.video)}" controls playsinline preload="metadata"></video></div></details>`).join("")}</div>`).join("");
   app.querySelectorAll("details.item").forEach(d=>d.addEventListener("toggle",()=>{
     const v=d.querySelector("video");
     if(d.open){
