@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--navy:#13294b;--bg:light-dark(#f4f6f9,#0d1726);--card:light-dark(#ffffff,#16233a);--ink:light-dark(#14213d,#eef2f7);--mute:light-dark(#5b6678,#a7b2c3);--line:light-dark(#dde3ea,#26354f);--red:#d93025;--yel:#e8a600;--grn:#1a9e8f}
+:root{color-scheme:light dark;--navy:#0D2C4F;--bg:light-dark(#f4f6f9,#0d1726);--card:light-dark(#ffffff,#16233a);--ink:light-dark(#14213d,#eef2f7);--mute:light-dark(#5b6678,#a7b2c3);--line:light-dark(#dde3ea,#26354f);--red:#d93025;--yel:#e8a600;--grn:#1a9e8f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,Tahoma,Arial,sans-serif;overflow-x:clip}
@@ -19,16 +19,19 @@ a{color:inherit}
 <body>
 <style>
 .bar{background:var(--navy);color:#fff}
-.bar div{max-width:900px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-weight:700;font-size:24px;letter-spacing:0}
+.bar div{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:block;width:64px;height:auto}
 .tag{font-size:14px;opacity:.85}
 .head{max-width:900px;margin:0 auto;padding:24px 16px 8px}
 .head h1{font-size:clamp(24px,5vw,34px);line-height:1.2;margin:0 0 4px}
 .head p{margin:0;color:var(--mute)}
+.client{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1px;margin-top:16px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.client div{background:var(--card);padding:10px 14px}.client small{display:block;color:var(--mute);font-size:13px}.client b{font-size:16px}
 main{max-width:900px;margin:0 auto;padding:8px 16px 40px}
 </style>
-<header class="bar"><div><span class="brand">فحصنا يطمنك</span><span class="tag">تقارير فحص الوحدات العقارية</span></div></header>
-<section class="head"><h1 id="ttl">فيديوهات ملاحظات الفحص</h1><p id="sub"></p></section>
+<header class="bar"><div><img class="logo" src="../logo.png" alt="فحصنا يطمنك" width="64" height="62"><span class="tag">تقارير فحص الوحدات العقارية</span></div></header>
+<section class="head"><h1 id="ttl">فيديوهات ملاحظات الفحص</h1><p id="sub"></p>
+<div class="client" id="client"></div></section>
 <style>
 .sec{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden}
 .sec h2{margin:0;padding:12px 16px;font-size:19px;background:light-dark(#e9eef5,#1c2c47);border-bottom:1px solid var(--line)}
@@ -69,7 +72,7 @@ footer div{max-width:900px;margin:0 auto;padding:12px 16px;display:flex;justify-
 <script>
 {
 // بيانات التقرير: كل ملاحظة لها بند ورقم ونص وفيديو
-const report={no:"مشروع النزهة"};
+const report={client:"",no:"",project:"مشروع النزهة",date:""};
 const notes=[
  {id:"doors-1",code:"ب-1",sec:"أعمال الأبواب",n:1,of:3,pr:2,title:"عدم ثبات مقبض باب دورة المياه",loc:"باب دورة المياه",text:"يلاحظ عدم ثبات مقبض باب دورة المياه، حيث يتحرك المقبض وقاعدته عند الاستخدام نتيجة ارتخاء براغي التثبيت.",video:"video1.mp4"},
  {id:"doors-2",code:"ب-2",sec:"أعمال الأبواب",n:2,of:3,pr:0,title:"",loc:"",text:"",video:"video2.mp4"},
@@ -81,7 +84,8 @@ const badge=p=>PR[p]?`<span class="pr ${PR[p][1]}">${PR[p][0]}</span>`:"";
 const app=document.getElementById("app"),sub=document.getElementById("sub");
 const sampleLine="";
 function list(){
-  sub.textContent=report.no;
+  sub.textContent="";
+  document.getElementById("client").innerHTML=[["اسم العميل",report.client],["رقم التقرير",report.no],["المشروع",report.project],["تاريخ الفحص",report.date]].map(([k,v])=>`<div><small>${k}</small><b>${esc(v||"—")}</b></div>`).join("");
   const secs=[...new Set(notes.map(x=>x.sec))];
   app.innerHTML=secs.map(s=>`<div class="sec"><h2>${esc(s)}</h2>${notes.filter(x=>x.sec===s).map(x=>`<details class="item" id="${esc(x.id)}"><summary class="row"><span class="code">${esc(x.code)}</span><span class="txt"><b>${esc(x.title||"فيديو الملاحظة")}</b>${badge(x.pr)}<small>ملاحظة ${x.n} من ${x.of}</small></span><span class="go"></span></summary><div class="body">${x.text?`<dl><dt>الموقع</dt><dd>${esc(x.loc)}</dd><dt>الملاحظة</dt><dd>${esc(x.text)}</dd></dl>`:""}<video data-src="${esc(x.video)}" controls playsinline preload="metadata"></video></div></details>`).join("")}</div>`).join("");
   app.querySelectorAll("details.item").forEach(d=>d.addEventListener("toggle",()=>{
