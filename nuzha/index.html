@@ -56,6 +56,10 @@ video{display:block;width:100%;max-height:75vh;background:#000}
 .item[open] summary{background:light-dark(#f2f5f9,#1a2944)}
 .body{padding:0 16px 16px}
 .body video{border-radius:8px}
+.code{flex:none;background:var(--navy);color:#fff;font-weight:700;border-radius:8px;padding:2px 10px;font-size:15px;line-height:1.6}
+:root[data-theme=dark] .code{background:#2a4a7a}
+.txt b{font-size:17px}.txt small{display:block;color:var(--mute);font-size:13px}
+dl{margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}dt{font-weight:700;color:var(--mute)}dd{margin:0}
 footer{background:var(--navy);color:#fff;font-size:14px}
 footer div{max-width:900px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .soc{display:flex;gap:8px}.soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff}.soc a:hover,.soc a:focus-visible{background:rgba(255,255,255,.25)}
@@ -65,11 +69,11 @@ footer div{max-width:900px;margin:0 auto;padding:12px 16px;display:flex;justify-
 <script>
 {
 // بيانات التقرير: كل ملاحظة لها بند ورقم ونص وفيديو
-const report={project:"مشروع النزهة",sample:true};
+const report={no:"مشروع النزهة"};
 const notes=[
- {id:"doors-1",sec:"أعمال الأبواب",n:1,pr:2,text:"يلاحظ أن مفصلات الأبواب لا تعمل بشكل جيد، حيث تظهر بشكل غير متوازن وتتحرك بطريقة عشوائية دون ثبات.",video:"video1.mp4"},
- {id:"doors-2",sec:"أعمال الأبواب",n:2,pr:2,text:"يلاحظ وجود فراغات واضحة بين براويز الأبواب والجدران وبين البراويز ونعلات الأرضية، مما يدل على سوء التركيب أو عدم استواء سطح اللياسة ويتطلب المعالجة بالسيليكون.",video:"video2.mp4"},
- {id:"doors-3",sec:"أعمال الأبواب",n:3,pr:2,text:"يلاحظ عدم انتظام الخلوص بين ضلف الأبواب والحلوق، مما يدل على سوء في وزنية الأبواب أثناء التركيب أو خلل في استقامة الإطار، ويتطلب إعادة ضبط وزنية المفصلات والضلف.",video:"video3.mp4"}
+ {id:"doors-1",code:"ب-1",sec:"أعمال الأبواب",n:1,of:3,pr:2,title:"عدم ثبات مقبض باب دورة المياه",loc:"باب دورة المياه",text:"يلاحظ عدم ثبات مقبض باب دورة المياه، ويحتاج إلى إعادة تثبيت وضبط.",video:"video1.mp4"},
+ {id:"doors-2",code:"ب-2",sec:"أعمال الأبواب",n:2,of:3,pr:2,title:"عدم إحكام إغلاق باب دورة المياه",loc:"باب دورة المياه",text:"يلاحظ أن باب دورة المياه لا يُغلق بإحكام، ويحتاج إلى ضبط المقبض واللسان.",video:"video2.mp4"},
+ {id:"doors-3",code:"ب-3",sec:"أعمال الأبواب",n:3,of:3,pr:3,title:"حركة مقبض الباب غير سلسة",loc:"الأبواب الداخلية",text:"يلاحظ أن حركة مقبض الباب غير سلسة، وتحتاج إلى تشحيم وضبط.",video:"video3.mp4"}
 ];
 const PR={1:["حرج","p1"],2:["متوسط","p2"],3:["خفيف","p3"]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -77,9 +81,9 @@ const badge=p=>PR[p]?`<span class="pr ${PR[p][1]}">${PR[p][0]}</span>`:"";
 const app=document.getElementById("app"),sub=document.getElementById("sub");
 const sampleLine="";
 function list(){
-  sub.textContent="";
+  sub.textContent=report.no;
   const secs=[...new Set(notes.map(x=>x.sec))];
-  app.innerHTML=secs.map(s=>`<div class="sec"><h2>${esc(s)}</h2>${notes.filter(x=>x.sec===s).map(x=>`<details class="item" id="${esc(x.id)}"><summary class="row"><span class="num">ملاحظة ${x.n}</span><span class="txt">${esc(x.text)}${badge(x.pr)}</span><span class="go"></span></summary><div class="body"><video data-src="${esc(x.video)}" controls playsinline preload="metadata"></video></div></details>`).join("")}</div>`).join("");
+  app.innerHTML=secs.map(s=>`<div class="sec"><h2>${esc(s)}</h2>${notes.filter(x=>x.sec===s).map(x=>`<details class="item" id="${esc(x.id)}"><summary class="row"><span class="code">${esc(x.code)}</span><span class="txt"><b>${esc(x.title)}</b>${badge(x.pr)}<small>ملاحظة ${x.n} من ${x.of}</small></span><span class="go"></span></summary><div class="body"><dl><dt>الموقع</dt><dd>${esc(x.loc)}</dd><dt>الملاحظة</dt><dd>${esc(x.text)}</dd></dl><video data-src="${esc(x.video)}" controls playsinline preload="metadata"></video></div></details>`).join("")}</div>`).join("");
   app.querySelectorAll("details.item").forEach(d=>d.addEventListener("toggle",()=>{
     const v=d.querySelector("video");
     if(d.open){
