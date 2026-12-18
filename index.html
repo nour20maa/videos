@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--navy:#13294b;--bg:light-dark(#f4f6f9,#0d1726);--card:light-dark(#ffffff,#16233a);--ink:light-dark(#14213d,#eef2f7);--mute:light-dark(#5b6678,#a7b2c3);--line:light-dark(#dde3ea,#26354f);--red:#d93025;--yel:#e8a600;--grn:#1a9e8f}
+:root{color-scheme:light dark;--navy:#0D2C4F;--bg:light-dark(#f4f6f9,#0d1726);--card:light-dark(#ffffff,#16233a);--ink:light-dark(#14213d,#eef2f7);--mute:light-dark(#5b6678,#a7b2c3);--line:light-dark(#dde3ea,#26354f);--red:#d93025;--yel:#e8a600;--grn:#1a9e8f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,Tahoma,Arial,sans-serif;overflow-x:clip}
@@ -19,15 +19,15 @@ a{color:inherit}
 <body>
 <style>
 .bar{background:var(--navy);color:#fff}
-.bar div{max-width:900px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-weight:700;font-size:24px;letter-spacing:0}
+.bar div{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:block;width:64px;height:auto}
 .tag{font-size:14px;opacity:.85}
 .head{max-width:900px;margin:0 auto;padding:24px 16px 8px}
 .head h1{font-size:clamp(24px,5vw,34px);line-height:1.2;margin:0 0 4px}
 .head p{margin:0;color:var(--mute)}
 main{max-width:900px;margin:0 auto;padding:8px 16px 40px}
 </style>
-<header class="bar"><div><span class="brand">فحصنا يطمنك</span><span class="tag">تقارير فحص الوحدات العقارية</span></div></header>
+<header class="bar"><div><img class="logo" src="logo.png" alt="فحصنا يطمنك" width="64" height="62"><span class="tag">تقارير فحص الوحدات العقارية</span></div></header>
 <section class="head"><h1>فيديوهات ملاحظات الفحص</h1><p>امسح رمز QR الموجود بجانب الملاحظة في تقرير الفحص لمشاهدة الفيديو الخاص بها.</p></section>
 <style>
 footer{background:var(--navy);color:#fff;font-size:14px}
