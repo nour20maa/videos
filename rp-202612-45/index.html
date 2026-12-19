@@ -63,6 +63,8 @@ video{display:block;width:100%;max-height:75vh;background:#000}
 :root[data-theme=dark] .code{background:#2a4a7a}
 .txt b{font-size:17px}.txt small{display:block;color:var(--mute);font-size:13px}
 dl{margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}dt{font-weight:700;color:var(--mute)}dd{margin:0}
+.vl{margin:12px 0 6px;font-weight:700}.vl:first-child{margin-top:0}
+.body video+.vl{margin-top:16px}
 footer{background:var(--navy);color:#fff;font-size:14px}
 footer div{max-width:900px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .soc{display:flex;gap:8px}.soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff}.soc a:hover,.soc a:focus-visible{background:rgba(255,255,255,.25)}
@@ -74,7 +76,8 @@ footer div{max-width:900px;margin:0 auto;padding:12px 16px;display:flex;justify-
 // بيانات التقرير: كل ملاحظة لها بند ورقم ونص وفيديو
 const report={client:"",no:"RP-202612-45",district:"النزهة",date:"16 ديسمبر 2026"};
 const notes=[
- {id:"b-3",code:"ب-3",sec:"أعمال الأبواب",n:3,of:7,pr:2,title:"ارتخاء مقابض الأبواب وعدم تثبيتها بشكل محكم",loc:"أبواب دورات المياه والغرف",text:"يلاحظ ارتخاء مقابض بعض الأبواب وعدم تثبيتها بشكل محكم عند التشغيل.",video:"b-3.mp4"}
+ {id:"b-3",code:"ب-3",sec:"أعمال الأبواب",n:3,of:7,pr:2,title:"ارتخاء مقابض الأبواب وعدم تثبيتها بشكل محكم",loc:"أبواب دورات المياه والغرف",text:"يلاحظ ارتخاء مقابض بعض الأبواب وعدم تثبيتها بشكل محكم عند التشغيل.",video:"b-3.mp4"},
+ {id:"b-6",code:"ب-6",sec:"أعمال الأبواب",n:6,of:7,pr:2,title:"وجود اهتزاز في باب الألمنيوم",loc:"أبواب الألمنيوم",text:"يلاحظ وجود اهتزاز في ضلفة باب الألمنيوم أثناء التشغيل.",video:["b-6-1.mp4","b-6-2.mp4"]}
 ];
 const PR={1:["حرج","p1"],2:["متوسط","p2"],3:["خفيف","p3"]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -85,13 +88,13 @@ function list(){
   sub.textContent="";
   document.getElementById("client").innerHTML=[["اسم العميل",report.client],["رقم التقرير",report.no],["الحي",report.district],["تاريخ الفحص",report.date]].map(([k,v])=>`<div><small>${k}</small><b>${esc(v||"—")}</b></div>`).join("");
   const secs=[...new Set(notes.map(x=>x.sec))];
-  app.innerHTML=secs.map(s=>`<div class="sec"><h2>${esc(s)}</h2>${notes.filter(x=>x.sec===s).map(x=>`<details class="item" id="${esc(x.id)}"><summary class="row"><span class="code">${esc(x.code)}</span><span class="txt"><b>${esc(x.title||"فيديو الملاحظة")}</b>${badge(x.pr)}<small>ملاحظة ${x.n} من ${x.of}</small></span><span class="go"></span></summary><div class="body">${x.text?`<dl><dt>الموقع</dt><dd>${esc(x.loc)}</dd><dt>الملاحظة</dt><dd>${esc(x.text)}</dd></dl>`:""}<video data-src="${esc(x.video)}" controls playsinline preload="metadata"></video></div></details>`).join("")}</div>`).join("");
+  app.innerHTML=secs.map(s=>`<div class="sec"><h2>${esc(s)}</h2>${notes.filter(x=>x.sec===s).map(x=>`<details class="item" id="${esc(x.id)}"><summary class="row"><span class="code">${esc(x.code)}</span><span class="txt"><b>${esc(x.title||"فيديو الملاحظة")}</b>${badge(x.pr)}<small>ملاحظة ${x.n} من ${x.of}</small></span><span class="go"></span></summary><div class="body">${x.text?`<dl><dt>الموقع</dt><dd>${esc(x.loc)}</dd><dt>الملاحظة</dt><dd>${esc(x.text)}</dd></dl>`:""}${[].concat(x.video).map((v,i,a)=>`${a.length>1?`<p class="vl">فيديو ${i+1}</p>`:""}<video data-src="${esc(v)}" controls playsinline preload="metadata"></video>`).join("")}</div></details>`).join("")}</div>`).join("");
   app.querySelectorAll("details.item").forEach(d=>d.addEventListener("toggle",()=>{
-    const v=d.querySelector("video");
+    const vs=d.querySelectorAll("video");
     if(d.open){
-      if(!v.getAttribute("src"))v.src=v.dataset.src;
+      vs.forEach(v=>{if(!v.getAttribute("src"))v.src=v.dataset.src});
       app.querySelectorAll("details.item[open]").forEach(o=>{if(o!==d)o.open=false});
-    }else v.pause();
+    }else vs.forEach(v=>v.pause());
   }));
 }
 function route(){
