@@ -51,7 +51,14 @@ video{display:block;width:100%;max-height:75vh;background:#000}
 .back{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;font-weight:600;text-decoration:none;color:light-dark(var(--navy),#9fc1ff)}
 .sample{font-size:13px;color:var(--mute);margin:8px 0 0}
 .item{border-top:1px solid var(--line)}
-.sec h2+.item{border-top:0}
+.sec summary+.item{border-top:0}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:12px 16px;min-height:48px;background:light-dark(#e9eef5,#1c2c47)}
+.sh::-webkit-details-marker{display:none}
+.sec .sh h2{padding:0;background:none;border:0}
+.sec[open] .sh{border-bottom:1px solid var(--line)}
+.chev{flex:none;display:grid;place-items:center;color:light-dark(var(--navy),#9fc1ff);transition:transform .2s}
+.sec[open] .chev{transform:rotate(180deg)}
+.sh:focus-visible{outline:2px solid var(--grn);outline-offset:-2px}
 .item summary{list-style:none;cursor:pointer;border-top:0}
 .item summary::-webkit-details-marker{display:none}
 .go::before{content:"عرض الفيديو";}
@@ -90,7 +97,8 @@ function list(){
   sub.textContent="";
   document.getElementById("client").innerHTML=[["اسم العميل",report.client],["رقم التقرير",report.no],["الحي",report.district],["تاريخ الفحص",report.date]].map(([k,v])=>`<div><small>${k}</small><b>${esc(v||"—")}</b></div>`).join("");
   const secs=[...new Set(notes.map(x=>x.sec))];
-  app.innerHTML=secs.map(s=>`<div class="sec"><h2>${esc(s)}</h2>${notes.filter(x=>x.sec===s).map(x=>`<details class="item" id="${esc(x.id)}"><summary class="row"><span class="code">${esc(x.code)}</span><span class="txt"><b>${esc(x.title||"فيديو الملاحظة")}</b>${badge(x.pr)}<small>ملاحظة ${x.n} من ${x.of}</small></span><span class="go"></span></summary><div class="body">${x.text?`<dl><dt>الموقع</dt><dd>${esc(x.loc)}</dd><dt>الملاحظة</dt><dd>${esc(x.text)}</dd></dl>`:""}${[].concat(x.video).map((v,i,a)=>`${a.length>1?`<p class="vl">فيديو ${i+1}</p>`:""}<video data-src="${esc(v)}" controls playsinline preload="metadata"></video>`).join("")}</div></details>`).join("")}</div>`).join("");
+  app.innerHTML=secs.map(s=>`<details class="sec"><summary class="sh"><h2>${esc(s)}</h2><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>${notes.filter(x=>x.sec===s).map(x=>`<details class="item" id="${esc(x.id)}"><summary class="row"><span class="code">${esc(x.code)}</span><span class="txt"><b>${esc(x.title||"فيديو الملاحظة")}</b>${badge(x.pr)}<small>ملاحظة ${x.n} من ${x.of}</small></span><span class="go"></span></summary><div class="body">${x.text?`<dl><dt>الموقع</dt><dd>${esc(x.loc)}</dd><dt>الملاحظة</dt><dd>${esc(x.text)}</dd></dl>`:""}${[].concat(x.video).map((v,i,a)=>`${a.length>1?`<p class="vl">فيديو ${i+1}</p>`:""}<video data-src="${esc(v)}" controls playsinline preload="metadata"></video>`).join("")}</div></details>`).join("")}</details>`).join("");
+  app.querySelectorAll("details.sec").forEach(sc=>sc.addEventListener("toggle",()=>{if(!sc.open)sc.querySelectorAll("details.item[open]").forEach(o=>o.open=false)}));
   app.querySelectorAll("details.item").forEach(d=>d.addEventListener("toggle",()=>{
     const vs=d.querySelectorAll("video");
     if(d.open){
@@ -102,7 +110,7 @@ function list(){
 function route(){
   if(!app.querySelector("details.item"))list();
   const d=location.hash.length>1&&document.getElementById(location.hash.slice(1));
-  if(d&&d.matches("details.item")){d.open=true;d.scrollIntoView({block:"start"})}
+  if(d&&d.matches("details.item")){const sc=d.closest("details.sec");if(sc)sc.open=true;d.open=true;d.scrollIntoView({block:"start"})}
 }
 addEventListener("hashchange",route);route();
 }
