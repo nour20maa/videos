@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>فحصنا يطمنك</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#12233a;font:16px/1.7 Cairo,Tahoma,sans-serif}.w{max-width:900px;margin:0 auto;padding:0 16px}
+header,footer{background:#0D2C4F;color:#fff}header .w,footer .w{display:flex;justify-content:space-between;align-items:center;min-height:82px}header img{height:64px}footer .w{min-height:68px}footer{margin-top:48px}footer div div{display:flex;gap:8px}
+footer a{color:#fff;text-decoration:none;background:#ffffff22;border-radius:20px;padding:6px 14px;font-size:14px}
+.info{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid #dfe5ee;border-radius:14px;margin:24px 0 32px;overflow:hidden}.info div{padding:10px 14px;border-left:1px solid #dfe5ee}.info div:last-child{border:0}.info span{display:block;font-size:13px;color:#5d6b7e}.info b{font-size:16px}
+.sec{background:#fff;border:1px solid #dfe5ee;border-radius:14px;overflow:hidden}.sec h2{margin:0;background:#e8edf5;font-size:19px;padding:10px 16px}
+details{border-top:1px solid #dfe5ee}summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:12px 16px}summary::-webkit-details-marker{display:none}summary p{margin:0;flex:1;font-weight:700}summary small{display:block;font-weight:400;color:#5d6b7e}
+.cd{background:#0D2C4F;color:#fff;font-weight:700;border-radius:8px;padding:0 10px;white-space:nowrap}.pr{background:#d9363e;color:#fff;border-radius:12px;padding:1px 10px;font-size:13px}
+.bd{padding:0 16px 18px}.bd h3{margin:10px 0 0;font-size:14px;color:#5d6b7e}.bd p{margin:0 0 4px}video{display:block;width:100%;max-width:420px;max-height:78vh;margin:8px auto 0;background:#000;border-radius:12px}
+@media(max-width:600px){.info{grid-template-columns:1fr 1fr}.info div{border-bottom:1px solid #dfe5ee}}</style></head><body>
+<header><div class="w"><img src="../logo.png" alt="فحصنا يطمنك"><span>فحص وحدة عقارية</span></div></header>
+<div class="w"><section class="info" id="info"></section><main class="sec" id="list"></main></div>
+<footer><div class="w"><span>فحصنا يطمنك</span><div><a href="mailto:info@fahsnaytamanak.net">البريد</a><a href="https://x.com/fahsnaytamanak">X</a><a href="https://wa.me/966533717295">واتساب</a></div></div></footer>
+<script>
+const report={"client": "", "no": "RP-202612-80", "district": "", "date": "23 ديسمبر 2026"};
+const notes=[{"id": "k-1", "code": "ك-1", "sec": "أعمال الكهرباء", "n": 1, "of": 2, "pr": 1, "title": "توصيل الأفياش والإنارة والنافورة بقواطع مشتركة", "loc": "الدور الأرضي: دورة مياه الصالة، المطبخ، منطقة النافورة", "text": ["يلاحظ بأن فيش دورة مياه الصالة موصل مع إنارة دورة المياه وموصل مع إنارة المطبخ بقاطع مشترك رقم 30 بأسلاك 4 ملي.", "يلاحظ بأن النافورة والأفياش التي بجانب المفاتيح موصلة مع الفيش الذي بجوار دولاب الزينة وإنارة منطقة النافورة بقاطع رقم 10 بسلك 10 ملي."], "videos": [["القاطع رقم 30", "k-1-1.mp4"], ["القاطع رقم 10", "k-1-2.mp4"]]}, {"id": "k-2", "code": "ك-2", "sec": "أعمال الكهرباء", "n": 2, "of": 2, "pr": 1, "title": "توصيل الفريزر والفرن بخط واحد وقاطع مشترك", "loc": "الدور الأرضي: المطبخ", "text": ["يلاحظ بأن الفريزر والفرن موصلة بخط واحد بقاطع مشترك رقم 12 بسلك 6 ملي."], "videos": [["", "k-2.mp4"]]}];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.getElementById('info').innerHTML=[['اسم العميل',report.client],['رقم التقرير',report.no],['الحي',report.district],['تاريخ الفحص',report.date]].map(([a,b])=>`<div><span>${a}</span><b><bdi>${esc(b||'—')}</bdi></b></div>`).join('');
+document.getElementById('list').innerHTML='<h2>'+notes[0].sec+'</h2>'+notes.map(n=>`<details id="${n.id}"><summary><span class="cd">${n.code}</span><p>${esc(n.title)} <span class="pr">حرج</span><small>ملاحظة ${n.n} من ${n.of}</small></p></summary><div class="bd"><h3>الموقع</h3><p>${esc(n.loc)}</p><h3>الملاحظة</h3>${n.text.map(t=>'<p>'+esc(t)+'</p>').join('')}${n.videos.map(([l,v])=>(l?'<h3>فيديو '+l+'</h3>':'<h3>الفيديو</h3>')+`<video controls playsinline preload="metadata" src="${v}#t=0.1"></video>`).join('')}</div></details>`).join('');
+const all=[...document.querySelectorAll('details')];
+all.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)all.forEach(o=>{if(o!==d)o.open=false});else d.querySelectorAll('video').forEach(v=>v.pause())}));
+function go(){const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){all.forEach(o=>o.open=o===d);d.scrollIntoView()}}
+addEventListener('hashchange',go);go();
+</script></body></html>
